@@ -1,0 +1,30 @@
+{
+  "configurations": [
+    {
+      "name": "PROS Project",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "c:\\Users\\Andrew\\OneDrive\\Documents\\Andy's School Things\\The Code File\\C++\\4303B-Push-Back\\include",
+        "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\C++\\4303B-Push-Back\\include",
+        "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\4303XCode\\4303X-Override\\include"
+      ],
+      "defines": [
+        "_DEBUG",
+        "UNICODE",
+        "_UNICODE"
+      ],
+      "compilerPath": "c:\\Users\\Andrew\\AppData\\Roaming\\Code\\User\\globalStorage\\sigbots.pros\\install\\pros-toolchain-windows\\usr\\bin\\arm-none-eabi-g++",
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++20",
+      "intelliSenseMode": "gcc-arm",
+      "browse": {
+        "path": [
+          "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\4303XCode\\4303X-Override"
+        ],
+        "limitSymbolsToIncludedHeaders": true,
+        "databaseFilename": ""
+      }
+    }
+  ],
+  "version": 4
+}
