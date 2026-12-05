@@ -393,3 +393,28 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
+
+void RECF_Right() {
+  lift.move_absolute(200, 127);
+  pros::delay(200);
+  chassis.pid_drive_set(23_in, 70);
+  chassis.pid_wait();
+  lift.move_absolute(0, -127);
+  pros::delay(200);
+  claw.move(-127);
+  pros::delay(200);
+  chassis.pid_drive_set(-9_in, 70);
+  chassis.pid_wait();
+  chassis.drive_imu_reset(19);
+  chassis.pid_turn_set(-180_deg, 70);
+  chassis.pid_wait();
+  chassis.pid_drive_set(18_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-105_deg, 70);
+  chassis.pid_wait();
+  claw.move(127);
+  chassis.pid_drive_set(3_in, 70);
+  chassis.pid_wait();
+  claw.brake();
+  chassis.pid_drive_set(-24_in, 70);
+}

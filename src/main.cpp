@@ -30,7 +30,8 @@ ez::Drive chassis(
 
 rd::Selector selector({
   {"tuning", drive_example},
-  {"turning", turn_example} // comment out for matches
+  {"turning", turn_example}, // comment out for matches
+  {"Recf Right", RECF_Right}
 });
 
 /**
@@ -228,9 +229,9 @@ void ez_template_extras() {
       chassis.pid_tuner_toggle();
 
     // Trigger the selected autonomous routine
-    if (master.get_digital(DIGITAL_X) && master.get_digital(DIGITAL_LEFT)) {
+    if (master.get_digital(DIGITAL_B) && master.get_digital(DIGITAL_DOWN)) {
       pros::motor_brake_mode_e_t preference = chassis.drive_brake_get();
-      //selector.run_auton();
+      selector.run_auton();
       chassis.drive_brake_set(preference);
     }
 
