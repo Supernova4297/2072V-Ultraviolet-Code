@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Ultraviolet",
+    "project_name": "Beep Boop ScrimBot",
     "target": "v5",
     "templates": {
       "EZ-Template": {
@@ -449,8 +449,8 @@
       }
     },
     "upload_options": {
-      "description": "roboticsisez.com",
-      "icon": "pros"
+      "description": "driver git gud",
+      "icon": "power"
     },
     "use_early_access": false
   }
