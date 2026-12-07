@@ -16,7 +16,7 @@ ez::Drive chassis(
     {-18, -20, 19},  // Left Chassis Ports (negative port will reverse it!)
     {11, 13, -12},  // Right Chassis Ports (negative port will reverse it!)
 
-    9,      // IMU Port
+    16,      // IMU Port
     3.25,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450.0);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -87,6 +87,7 @@ void initialize() {
   });*/
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
@@ -281,7 +282,7 @@ void opcontrol() {
     // . . .
     // Put more user control code here!
     // . . .
-    if ((liftTracker.get_position() <= 207*360) && (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2))) {
+    if ((master.get_digital(pros::E_CONTROLLER_DIGITAL_R2))) {
       lift.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       lift.move(-64);
