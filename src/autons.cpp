@@ -438,7 +438,7 @@ void RECF_Right() {
   pros::delay(50);
   chassis.pid_drive_set(-2_in, 70);
 }
-/*
+
 void RECF_Left() {
   claw.move(10);
   lift.move_absolute(250, 127);
@@ -482,4 +482,12 @@ void RECF_Left() {
   claw.brake();
   pros::delay(50);
   chassis.pid_drive_set(-2_in, 70);
-}*/
+}
+
+void RECF_Skills() {
+  return;
+}
+
+void VEX_Right() {
+  return;
+}

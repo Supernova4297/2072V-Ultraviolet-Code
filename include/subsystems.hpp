@@ -2,8 +2,8 @@
 
 #pragma once
 
-#include "EZ-Template/api.hpp"
-#include "api.h"
+#include "EZ-Template/api.hpp" // IWYU pragma: keep
+#include "api.h" // IWYU pragma: keep
 extern Drive chassis;
 
 // Your motors, sensors, etc. should go here.  Below are examples

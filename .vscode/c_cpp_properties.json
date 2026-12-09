@@ -6,7 +6,8 @@
         "${workspaceFolder}/**",
         "c:\\Users\\Andrew\\OneDrive\\Documents\\Andy's School Things\\The Code File\\C++\\4303B-Push-Back\\include",
         "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\C++\\4303B-Push-Back\\include",
-        "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\4303XCode\\4303X-Override\\include"
+        "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\4303XCode\\4303X-Override\\include",
+        "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\2072VCode\\2072V-Ultraviolet_Code\\2072V-Ultraviolet\\include"
       ],
       "defines": [
         "_DEBUG",
@@ -19,7 +20,7 @@
       "intelliSenseMode": "gcc-arm",
       "browse": {
         "path": [
-          "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\4303XCode\\4303X-Override"
+          "c:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\2072VCode\\2072V-Ultraviolet_Code\\2072V-Ultraviolet"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""

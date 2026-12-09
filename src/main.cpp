@@ -31,7 +31,9 @@ ez::Drive chassis(
 rd::Selector selector({
   {"tuning", drive_example},
   {"turning", turn_example}, // comment out for matches
-  {"Recf Right", RECF_Right}
+  {"Recf Right", RECF_Right},
+  {"Recf Left", RECF_Left},
+  {"Recf Skills", RECF_Skills}
 });
 
 /**
@@ -59,7 +61,7 @@ void initialize() {
   chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
   chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
   // TODO Tune this later when the drivetrain is complete.
-  chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
+  chassis.opcontrol_curve_default_set(0.0, -0.75);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
 
   // Set the drive to your own constants from autons.cpp!
   default_constants();
