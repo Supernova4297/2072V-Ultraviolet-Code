@@ -3,6 +3,7 @@
 #include <cmath>
 #include <numbers> // IWYU pragma: keep
 #include "main.h"  // IWYU pragma: keep
+#include "okapi/api/units/QAngle.hpp"
 #include "okapi/api/units/QLength.hpp"
 #include "pros/rtos.hpp"
 #include "subsystems.hpp"
@@ -395,6 +396,7 @@ void measure_offsets() {
 // . . .
 
 void RECF_Right() {
+  // Preload
   claw.move(10);
   lift.move_absolute(250, 127);
   pros::delay(200);
@@ -406,6 +408,7 @@ void RECF_Right() {
   pros::delay(300);
   claw.move(-127);
   pros::delay(300);
+  // Cup
   chassis.pid_drive_set(-8_in, 70);
   chassis.pid_wait();
   chassis.drive_imu_reset(19);
@@ -437,6 +440,7 @@ void RECF_Right() {
   claw.brake();
   pros::delay(50);
   chassis.pid_drive_set(-2_in, 70);
+  // Toggle
 }
 
 void RECF_Left() {
@@ -485,9 +489,69 @@ void RECF_Left() {
 }
 
 void RECF_Skills() {
-  return;
+  double startTime = pros::micros();
+  // Preload
+  claw.move(10);
+  lift.move_absolute(250, 127);
+  pros::delay(200);
+  chassis.pid_drive_set(26_in, 50);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-1_in, 50);
+  chassis.pid_wait();
+  lift.move_absolute(0, -127);
+  pros::delay(300);
+  claw.move(-127);
+  pros::delay(300);
+  // move back to loader
+  chassis.pid_drive_set(-8_in, 70);
+  chassis.pid_wait();
+  chassis.drive_imu_reset(19);
+  chassis.pid_turn_set(-180_deg, 70);
+  chassis.pid_wait();
+  chassis.pid_drive_set(18_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-105_deg, 70);
+  chassis.pid_wait();
+  // middle goal loop
+  int cupsScored = 0;
+  claw.move(127);
+  lift.move_absolute(0, 127);
+  chassis.pid_drive_set(4.25_in, 70);
+  chassis.pid_wait();
+  pros::delay(50);
+  lift.move_absolute(300, 127);
+  claw.move(96);
+  chassis.pid_drive_set(-12.25_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-0_deg, 70);
+  chassis.pid_wait();
+  claw.brake();
+  lift.move_absolute(700, 127);
+  chassis.pid_drive_set(24_in, 70);
+  chassis.pid_wait();
+  lift.move_absolute(0, 80);
+  pros::delay(500);
+  claw.move(-127);
+  pros::delay(100);
+  claw.brake();
+  pros::delay(50);
+  chassis.pid_drive_set(-2_in, 70);
+  // Loop
+  cupsScored = 1;
+  while ((cupsScored > 5) || (pros::micros() - startTime > 60000000)) {break;}
 }
 
 void VEX_Right() {
   return;
+}
+
+double heightToAngle(okapi::QLength height) {
+  // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
+  // where theta1 is the topmost angle the first bar makes with the connector
+  // and theta2 is the topmost angle the second bar makes with the connector
+  // such that theta1 = theta2 + angleOffset
+  // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta1) + lenBarTwo*cos(theta2 + angleOffset)
+  // using sum of 2 cosines laws
+  // lenBarOne*cos(theta1) + lenBarTwo*cos(theta1+angleOffset)
+  return 0;
 }
