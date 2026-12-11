@@ -545,13 +545,30 @@ void VEX_Right() {
   return;
 }
 
-double heightToAngle(okapi::QLength height) {
+double heightToAngle(double height) {
   // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
   // where theta1 is the topmost angle the first bar makes with the connector
   // and theta2 is the topmost angle the second bar makes with the connector
-  // such that theta1 = theta2 + angleOffset
-  // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta1) + lenBarTwo*cos(theta2 + angleOffset)
+  // such that theta = theta1 = theta2 - angleOffset
+  // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta) + lenBarTwo*cos(theta + angleOffset)
   // using sum of 2 cosines laws
-  // lenBarOne*cos(theta1) + lenBarTwo*cos(theta1+angleOffset)
-  return 0;
+  // lenBarOne*cos(theta) + lenBarTwo*cos(theta+angleOffset) = sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset))*cos(theta + atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))))
+  // solving for theta gives us:
+  // theta = acos((height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset)/(sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset)))) 
+  //          - atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))
+  // using this we can then convert theta1 into motor units using the gear ratio
+  // for our robot:
+  //     heightFloor2FirstBar = 13.5 in
+  //     lenBarOne = 10 in
+  //     distBarOne2BarTwo = 7 in
+  //     lenBarTwo = 13 in
+  //     heightOffset = ???
+  // angleOffset is 3 teeth on 84 tooth gears, so 1/28 of a full rotation
+  // in radians this is pi/14 radians
+  // therefore
+  //    angleOffset = pi/14
+  // with a gear ratio of 7:1, this means theta must be multiplied by 7 to get the angle the small gear must move
+  // then multiply by the motor's ticks/revolution (900) to get the encoder units
+  // this can be simplified into the formula seen in the return statement, directly relating height to motorMovement
+  return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
 }

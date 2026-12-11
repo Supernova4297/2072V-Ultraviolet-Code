@@ -300,6 +300,13 @@ void opcontrol() {
       claw.brake();
     }
 
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+      toggle.move(127);
+    }
+    else {
+      toggle.brake();
+    }
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
