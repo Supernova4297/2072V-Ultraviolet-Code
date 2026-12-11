@@ -512,33 +512,6 @@ void RECF_Skills() {
   chassis.pid_wait();
   chassis.pid_turn_set(-105_deg, 70);
   chassis.pid_wait();
-  // middle goal loop
-  int cupsScored = 0;
-  claw.move(127);
-  lift.move_absolute(0, 127);
-  chassis.pid_drive_set(4.25_in, 70);
-  chassis.pid_wait();
-  pros::delay(50);
-  lift.move_absolute(300, 127);
-  claw.move(96);
-  chassis.pid_drive_set(-12.25_in, 70);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-0_deg, 70);
-  chassis.pid_wait();
-  claw.brake();
-  lift.move_absolute(700, 127);
-  chassis.pid_drive_set(24_in, 70);
-  chassis.pid_wait();
-  lift.move_absolute(0, 80);
-  pros::delay(500);
-  claw.move(-127);
-  pros::delay(100);
-  claw.brake();
-  pros::delay(50);
-  chassis.pid_drive_set(-2_in, 70);
-  // Loop
-  cupsScored = 1;
-  while ((cupsScored > 5) || (pros::micros() - startTime > 60000000)) {break;}
 }
 
 void VEX_Right() {
