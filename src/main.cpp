@@ -3,7 +3,9 @@
 #include "EZ-Template/util.hpp"
 #include "autons.hpp"
 #include "pros/misc.h"
+#include "pros/motors.h"
 #include "pros/rtos.hpp"
+#include "robodash/views/selector.hpp"
 #include "subsystems.hpp"
 
 /////
@@ -28,7 +30,7 @@ ez::Drive chassis(
 // ez::tracking_wheel horiz_tracker(8, 2.75, 4.0);  // This tracking wheel is perpendicular to the drive wheels
 // ez::tracking_wheel vert_tracker(9, 2.75, 4.0);   // This tracking wheel is parallel to the drive wheels
 
-rd::Selector selector({
+rd::Selector selector("Autonomous", {
   {"tuning", drive_example},
   {"turning", turn_example}, // comment out for matches
   {"Recf Right", RECF_Right},
@@ -36,6 +38,8 @@ rd::Selector selector({
   {"Recf Left", RECF_Left},
   {"Recf Skills", RECF_Skills}
 });
+
+rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -91,6 +95,8 @@ void initialize() {
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
   claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  clawFlexWheels.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  clawOpener.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
@@ -155,6 +161,7 @@ void autonomous() {
   */
 
   //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
+  color.run_auton();
   selector.run_auton();
 }
 
@@ -235,6 +242,7 @@ void ez_template_extras() {
     // Trigger the selected autonomous routine
     if (master.get_digital(DIGITAL_B) && master.get_digital(DIGITAL_DOWN)) {
       pros::motor_brake_mode_e_t preference = chassis.drive_brake_get();
+      color.run_auton();
       selector.run_auton();
       chassis.drive_brake_set(preference);
     }
@@ -295,6 +303,7 @@ void opcontrol() {
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       clawFlexWheels.move(127);
+      clawOpener.move(-127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
       clawOpener.move(127);
     } else {

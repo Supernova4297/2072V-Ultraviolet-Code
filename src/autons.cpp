@@ -1,6 +1,7 @@
 #include <math.h>
 #include <sys/_intsup.h>
 #include <cmath>
+#include <cstdlib>
 #include <numbers> // IWYU pragma: keep
 #include "EZ-Template/slew.hpp"
 #include "EZ-Template/util.hpp"
@@ -23,8 +24,11 @@ const int SWING_SPEED = 110;
 // Constants
 ///
 
-const int match_load_time = 875; // time it takes to intake all blocks from a match loader, in ms
-const int score_time      = 5000; // time it takes to score one block, ms
+bool isRed = true;
+
+// helper func initialization
+bool isToggleCorrectColor(pros::c::optical_rgb_s_t rgb);
+double heightToAngle(double height);
 
 void default_constants() {
   // P, I, D, and Start I
@@ -579,14 +583,96 @@ void VEX_Right() {
   */
 
   // preload
-  lift.move_absolute(200, 127);
+  clawOpener.move(-127);
+  lift.move_absolute(250, 127);
+  pros::delay(10);
   chassis.pid_drive_set(24_in, 100);
   chassis.pid_wait();
   lift.move_absolute(0, -127);
   clawOpener.move(127);
+  pros::delay(150);
+  claw.brake();
 
   // toggle
-  
+  chassis.pid_drive_set(-24_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-24_in,100);
+  toggle.move((2*isRed - 1)*127);
+  chassis.pid_wait();
+  while ( isToggleCorrectColor(toggleColor.get_rgb()) ) {pros::delay(1);}
+  toggle.brake();
+
+  // pin cup stack 1
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(0_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(24_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-90_deg, 100);
+  clawOpener.move(127);
+  clawFlexWheels.move(127);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait();
+  lift.move_absolute(580, 100);
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait();
+  clawFlexWheels.brake();
+  lift.move_absolute(0, -127);
+  pros::delay(50);
+  clawOpener.move(-127);
+  pros::delay(100);
+  clawOpener.brake();
+
+  // pin cup stack 2
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(180_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(48_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-90_deg, 100);
+  clawOpener.move(127);
+  clawFlexWheels.move(127);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait();
+  lift.move_absolute(900, 100);
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait();
+  clawFlexWheels.brake();
+  lift.move_absolute(0, -127);
+  pros::delay(50);
+  clawOpener.move(-127);
+  pros::delay(100);
+  clawOpener.brake();
+
+}
+
+// helper functions
+bool isToggleCorrectColor(pros::c::optical_rgb_s_t rgb) {
+  // test colors
+  int red[3] = {0,0,0};
+  int blue[3] = {0,0,0};
+  if (
+    abs(rgb.red - ((isRed) ? red[0] : blue[0])) <= 10 &&
+    abs(rgb.green - ((isRed) ? red[1] : blue[1])) <= 10 &&
+    abs(rgb.blue - ((isRed) ? red[2] : blue[2])) <= 10
+  ) {
+    return true;
+  }
+  return false;
 }
 
 double heightToAngle(double height) {
@@ -616,3 +702,6 @@ double heightToAngle(double height) {
   // this can be simplified into the formula seen in the return statement, directly relating height to motorMovement
   return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
 }
+
+void set_red() {isRed = true;}
+void set_blue() {isRed = false;}

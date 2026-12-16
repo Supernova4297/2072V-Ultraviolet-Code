@@ -21,3 +21,4 @@ inline pros::Motor toggle(9);
 // sensors
 inline pros::Distance clawDistance(2);
 inline pros::Rotation liftTracker(10);
+inline pros::Optical  toggleColor(21);
