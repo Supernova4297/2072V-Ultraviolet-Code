@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autons.hpp"
 void default_constants();
 
 void drive_example();
@@ -18,6 +19,7 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
 void RECF_Right();
+void RECF_Right_Quick();
 void RECF_Left();
 void RECF_Skills();
 void VEX_Right();

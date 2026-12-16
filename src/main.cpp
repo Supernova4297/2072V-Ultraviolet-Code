@@ -13,8 +13,8 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-18, -20, 19},  // Left Chassis Ports (negative port will reverse it!)
-    {11, 13, -12},  // Right Chassis Ports (negative port will reverse it!)
+    {-18, -20},  // Left Chassis Ports (negative port will reverse it!)
+    {11, 13},  // Right Chassis Ports (negative port will reverse it!)
 
     16,      // IMU Port
     3.25,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -32,6 +32,7 @@ rd::Selector selector({
   {"tuning", drive_example},
   {"turning", turn_example}, // comment out for matches
   {"Recf Right", RECF_Right},
+  {"Recf Right Quick", RECF_Right_Quick},
   {"Recf Left", RECF_Left},
   {"Recf Skills", RECF_Skills}
 });
@@ -287,20 +288,20 @@ void opcontrol() {
     if ((master.get_digital(pros::E_CONTROLLER_DIGITAL_R2))) {
       lift.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      lift.move(-64);
+      lift.move(-50);
     } else {
       lift.brake();
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      claw.move(127);
+      clawFlexWheels.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      claw.move(-127);
+      clawOpener.move(127);
     } else {
       claw.brake();
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle.move(127);
     }
     else {
