@@ -487,7 +487,14 @@ void RECF_Left() {
   pros::delay(50);
   chassis.pid_drive_set(-2_in, 70);
 }
-
+void driveFor(double inches, int speed){
+  chassis.pid_drive_set(inches, speed);
+  chassis.pid_wait();
+}
+void turnTo(double angle, int speed){
+  chassis.pid_turn_set(angle, speed);
+  chassis.pid_wait();
+}
 void RECF_Skills() {
   double startTime = pros::micros();
   // Preload
@@ -502,7 +509,7 @@ void RECF_Skills() {
   pros::delay(300);
   claw.move(-127);
   pros::delay(300);
-  // move back to loader
+  // loader 1
   chassis.pid_drive_set(-8_in, 70);
   chassis.pid_wait();
   chassis.drive_imu_reset(19);
@@ -512,7 +519,84 @@ void RECF_Skills() {
   chassis.pid_wait();
   chassis.pid_turn_set(-105_deg, 70);
   chassis.pid_wait();
-
+  claw.move(127);
+  lift.move_absolute(0, 127);
+  chassis.pid_drive_set(4.25_in, 70);
+  chassis.pid_wait();
+  pros::delay(50);
+  lift.move_absolute(300, 127);
+  claw.move(96);
+  chassis.pid_drive_set(-6.125_in, 70);
+  chassis.pid_wait();
+  // middle 1
+  lift.move_absolute(450, 127);
+  turnTo(45, 70);
+  driveFor(34, 70);
+  lift.move_absolute(200, -127);
+  pros::delay(300);
+  claw.move(-127);
+  pros::delay(300);
+  claw.move(10);
+  // loader 2
+  turnTo(225, 70);
+  driveFor(34, 70);
+  turnTo(-105, 70);
+  claw.move(127);
+  lift.move_absolute(0, 127);
+  driveFor(4.25, 70);
+  pros::delay(50);
+  lift.move_absolute(300, 127);
+  claw.move(96);
+  driveFor(-6.125, 70);
+  // middle 2
+  lift.move_absolute(450, 127);
+  turnTo(45, 70);
+  driveFor(34, 70);
+  lift.move_absolute(200, -127);
+  pros::delay(300);
+  claw.move(-127);
+  pros::delay(300);
+  claw.move(10);
+  // loader 3
+  turnTo(225, 70);
+  driveFor(34, 70);
+  turnTo(-105, 70);
+  claw.move(127);
+  lift.move_absolute(0, 127);
+  driveFor(4.25, 70);
+  pros::delay(50);
+  lift.move_absolute(300, 127);
+  claw.move(96);
+  driveFor(-6.125, 70);
+  // middle 3
+  lift.move_absolute(450, 127);
+  turnTo(45, 70);
+  driveFor(34, 70);
+  lift.move_absolute(200, -127);
+  pros::delay(300);
+  claw.move(-127);
+  pros::delay(300);
+  claw.move(10);
+  // loader 4
+  turnTo(225, 70);
+  driveFor(34, 70);
+  turnTo(-105, 70);
+  claw.move(127);
+  lift.move_absolute(0, 127);
+  driveFor(4.25, 70);
+  pros::delay(50);
+  lift.move_absolute(300, 127);
+  claw.move(96);
+  driveFor(-6.125, 70);
+  // middle 4
+  lift.move_absolute(450, 127);
+  turnTo(45, 70);
+  driveFor(34, 70);
+  lift.move_absolute(200, -127);
+  pros::delay(300);
+  claw.move(-127);
+  pros::delay(300);
+  claw.move(10);
   // new code here!
 }
 
