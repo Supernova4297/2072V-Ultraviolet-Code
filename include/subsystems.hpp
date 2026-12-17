@@ -11,12 +11,12 @@ extern Drive chassis;
 // inline pros::Motor intake(1);
 // inline pros::adi::DigitalIn limit_switch('A');
 
-inline pros::Motor clawOpener(-1); // controls middle motor
-inline pros::MotorGroup clawFlexWheels({3, 4}); // controls the flex wheels
-inline pros::MotorGroup claw ({-1,3,4}); // controls entire lift system
-inline pros::Motor liftLeft(-14);
-inline pros::Motor liftRight(17);
-inline pros::MotorGroup lift({-14, 17});
+inline pros::Motor clawOpener(6); // controls middle motor
+inline pros::MotorGroup clawFlexWheels({10, -8}); // controls the flex wheels
+inline pros::MotorGroup claw ({6,10,-8}); // controls entire lift system
+inline pros::Motor liftLeft(-13);
+inline pros::Motor liftRight(16);
+inline pros::MotorGroup lift({-13, 16});
 inline pros::Motor toggle(9);
 // sensors
 inline pros::Distance clawDistance(2);
