@@ -572,7 +572,77 @@ void RECF_Skills() {
   chassis.pid_turn_set(-105_deg, 70);
   chassis.pid_wait();
 }
-
+void driveFor(double distance, int speed) {
+  chassis.pid_drive_set(distance, speed);
+  chassis.pid_wait_quick_chain();
+}
+void turnTo(double angle, int speed) {
+  chassis.pid_turn_set(angle, speed);
+  chassis.pid_wait_quick_chain();
+}
+void openClaw() {
+  clawOpener.move_absolute(100, 127);
+  pros::delay(100);
+}
+void closeClaw() {
+  clawOpener.move_absolute(-50, -127);
+  pros::delay(100);
+}
+void testClaw(){
+  openClaw();
+  pros::delay(1000);
+  closeClaw();
+  pros::delay(1000);
+}
+void VEX_Left() {
+  /*
+  * Autonomous Program for VEX that starts in the left quadrant (relative to wherever the driver is standing)
+  * Starting Position: At the intersection of the 4 tiles in between the 2 goals 
+                        should be colinear with the 2 goals, and said line should be perpendicular to the one with the middle goal
+  * Should place starting preload and 2 prestacked cups, as well as the toggle
+  * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
+  */
+  closeClaw();
+  lift.move_absolute(350, 127);
+  pros::delay(300);
+  toggle.move(127);
+  pros::delay(750);
+  toggle.brake();
+  driveFor(5, 127);
+  chassis.pid_swing_set(ez::LEFT_SWING, 90, 90);
+  chassis.pid_wait();
+  pros::delay(10);
+  driveFor(14, 70);
+  turnTo(97, 70);
+  //driveFor(-1, 70);
+  lift.move_absolute(-200, -127);
+  pros::delay(700);
+  openClaw();
+  pros::delay(100);
+  driveFor(-10, 127);
+  closeClaw();
+  clawFlexWheels.move(127);
+  turnTo(125, 70);
+  driveFor(20, 80);
+  chassis.pid_swing_set(ez::LEFT_SWING, 180, 70);
+  chassis.pid_wait_quick_chain();
+  turnTo(23, -90);
+  lift.move_absolute(600, 127);
+  pros::delay(300);
+  driveFor(10, 80);
+  lift.move_absolute(-200, -127);
+  pros::delay(500);
+  openClaw();
+  driveFor(-5, 127);
+  turnTo(90, 70);
+  openClaw();
+  chassis.pid_swing_set(ez::RIGHT_SWING, 43, 70, 40);
+  chassis.pid_wait();
+  chassis.pid_drive_set(5_in, 100);
+  chassis.pid_wait_until(3);
+  closeClaw();
+  clawFlexWheels.move(127);
+}
 void VEX_Right() {
   /*
   * Autonomous Program for VEX that starts in the right quadrant (relative to wherever the driver is standing)
@@ -581,9 +651,36 @@ void VEX_Right() {
   * Should place starting preload and 2 prestacked cups, as well as the toggle
   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
   */
-
+ closeClaw();
+  lift.move_absolute(350, 127);
+  pros::delay(300);
+  toggle.move(127);
+  pros::delay(750);
+  toggle.brake();
+  driveFor(5, 127);
+  chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
+  chassis.pid_wait();
+  pros::delay(10);
+  driveFor(15, 70);
+  turnTo(263, 70);
+  lift.move_absolute(-200, -127);
+  pros::delay(700);
+  openClaw();
+  pros::delay(300);
+  clawFlexWheels.move(127);
+  /*turnTo(240, 70);
+  driveFor(18, 80);
+  chassis.pid_swing_set(ez::RIGHT_SWING, 180, 70);
+  chassis.pid_wait_quick_chain();
+  turnTo(337, -90);
+  lift.move_absolute(600, 127);
+  pros::delay(300);
+  driveFor(10, 80);
+  lift.move_absolute(0, -127);
+  pros::delay(500);
+  openClaw();*/
   // preload
-  clawOpener.move(-127);
+  /*clawOpener.move(-127);
   lift.move_absolute(250, 127);
   pros::delay(10);
   chassis.pid_drive_set(24_in, 100);
@@ -657,7 +754,7 @@ void VEX_Right() {
   clawOpener.move(-127);
   pros::delay(100);
   clawOpener.brake();
-
+*/
 }
 
 // helper functions

@@ -23,7 +23,8 @@ void RECF_Right_Quick();
 void RECF_Left();
 void RECF_Skills();
 void VEX_Right();
-
+void VEX_Left();
+void testClaw();
 // color selecting functions
 void set_red();
 void set_blue();

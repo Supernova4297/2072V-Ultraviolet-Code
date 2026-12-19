@@ -17,7 +17,7 @@ inline pros::MotorGroup claw ({6,10,-8}); // controls entire lift system
 inline pros::Motor liftLeft(-13);
 inline pros::Motor liftRight(16);
 inline pros::MotorGroup lift({-13, 16});
-inline pros::Motor toggle(9);
+inline pros::Motor toggle(-9);
 // sensors
 inline pros::Distance clawDistance(2);
 inline pros::Rotation liftTracker(10);
