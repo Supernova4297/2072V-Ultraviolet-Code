@@ -585,7 +585,7 @@ void openClaw() {
   pros::delay(100);
 }
 void closeClaw() {
-  clawOpener.move_absolute(-50, -127);
+  clawOpener.move_absolute(-150, -127);
   pros::delay(100);
 }
 void testClaw(){
@@ -603,11 +603,13 @@ void VEX_Left() {
   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
   */
   closeClaw();
-  lift.move_absolute(350, 127);
+  lift.move_absolute(340, 127);
   pros::delay(300);
   toggle.move(127);
   pros::delay(750);
   toggle.brake();
+  lift.move_absolute(400, 127);
+  pros::delay(300);
   driveFor(5, 127);
   chassis.pid_swing_set(ez::LEFT_SWING, 90, 90);
   chassis.pid_wait();
@@ -652,17 +654,19 @@ void VEX_Right() {
   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
   */
  closeClaw();
-  lift.move_absolute(350, 127);
+  lift.move_absolute(340, 127);
   pros::delay(300);
   toggle.move(127);
   pros::delay(750);
   toggle.brake();
+  lift.move_absolute(400, 127);
+  pros::delay(300);
   driveFor(5, 127);
   chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
   chassis.pid_wait();
   pros::delay(10);
   driveFor(15, 70);
-  turnTo(263, 70);
+  turnTo(266, 70);
   lift.move_absolute(-200, -127);
   pros::delay(700);
   openClaw();
