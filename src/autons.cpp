@@ -27,7 +27,7 @@ const int SWING_SPEED = 110;
 bool isRed = true;
 
 // helper func initialization
-bool isToggleCorrectColor(pros::c::optical_rgb_s_t rgb);
+int currToggleColor(pros::c::optical_rgb_s_t rgb);
 double heightToAngle(double height);
 
 void default_constants() {
@@ -599,9 +599,9 @@ void VEX_Right() {
   chassis.pid_turn_set(90_deg, 100);
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(-24_in,100);
-  toggle.move((2*isRed - 1)*127);
+  toggle.move(127);
   chassis.pid_wait();
-  while ( isToggleCorrectColor(toggleColor.get_rgb()) ) {pros::delay(1);}
+  while ( currToggleColor(toggleColor.get_rgb()) != (int) isRed) {pros::delay(1);}
   toggle.brake();
 
   // pin cup stack 1
@@ -661,18 +661,18 @@ void VEX_Right() {
 }
 
 // helper functions
-bool isToggleCorrectColor(pros::c::optical_rgb_s_t rgb) {
-  // test colors
-  int red[3] = {0,0,0};
-  int blue[3] = {0,0,0};
-  if (
-    abs(rgb.red - ((isRed) ? red[0] : blue[0])) <= 10 &&
-    abs(rgb.green - ((isRed) ? red[1] : blue[1])) <= 10 &&
-    abs(rgb.blue - ((isRed) ? red[2] : blue[2])) <= 10
-  ) {
-    return true;
-  }
-  return false;
+int currToggleColor(pros::c::optical_rgb_s_t input) {
+  int red[3] = {213, 22, 57};
+  int blue[3] = {52, 164, 210};
+  int yellow[3] = {224, 215, 86};
+  double rgb[3] = {input.red, input.green, input.blue};
+  double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
+  double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
+  double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
+  double minVal = min({redDist, blueDist, yellowDist});
+  if (minVal == blueDist) {return 0;}
+  if (minVal == redDist) {return 1;}
+  return 2;
 }
 
 double heightToAngle(double height) {
