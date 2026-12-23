@@ -36,7 +36,10 @@ rd::Selector selector("Autonomous", {
   {"Recf Right", RECF_Right},
   {"Recf Right Quick", RECF_Right_Quick},
   {"Recf Left", RECF_Left},
-  {"Recf Skills", RECF_Skills}
+  {"Recf Skills", RECF_Skills},
+  {"VEX Left", VEX_Left},
+  {"VEX Right", VEX_Right},
+  {"Test Claw", testClaw}
 });
 
 rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
@@ -50,7 +53,7 @@ rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
 void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
-
+  //lift.move_absolute(-200, -127);
   pros::delay(1000);  // Stop the user from doing anything while legacy ports configure
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
@@ -302,7 +305,7 @@ void opcontrol() {
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      clawFlexWheels.move(127);
+      clawFlexWheels.move(90);
       clawOpener.move(-127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
       clawOpener.move(127);
@@ -310,7 +313,6 @@ void opcontrol() {
     } else {
       claw.brake();
     }
-
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle.move(127);
     }
