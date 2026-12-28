@@ -98,8 +98,7 @@ void initialize() {
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
   claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  clawFlexWheels.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  clawOpener.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
@@ -305,14 +304,15 @@ void opcontrol() {
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      clawFlexWheels.move(90);
-      clawOpener.move(-127);
+      claw.move(90);
+      clawOpener.set_value(1);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      clawOpener.move(127);
-      clawFlexWheels.brake();
+      clawOpener.set_value(0);
+      claw.brake();
     } else {
       claw.brake();
     }
+
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle.move(127);
     }

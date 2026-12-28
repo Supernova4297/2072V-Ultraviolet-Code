@@ -1,3 +1,4 @@
+#include "autons.hpp"
 #include <math.h>
 #include <sys/_intsup.h>
 #include <cmath>
@@ -653,7 +654,7 @@ void VEX_Right() {
   * Should place starting preload and 2 prestacked cups, as well as the toggle
   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
   */
- closeClaw();
+  closeClaw();
   lift.move_absolute(340, 127);
   pros::delay(300);
   toggle.move(127);
@@ -776,6 +777,7 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
   return 2;
 }
 
+// needs to be updated for new lift
 double heightToAngle(double height) {
   // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
   // where theta1 is the topmost angle the first bar makes with the connector
@@ -804,5 +806,47 @@ double heightToAngle(double height) {
   return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
 }
 
+void toggleFlip() {
+  toggle.move(127);
+  while (currToggleColor(toggleColor.get_rgb()) == (int) isRed) {
+    pros::delay(1);
+  }
+  toggle.brake();
+}
+
+void toggleFlip(bool red) {
+  bool temp = isRed;
+  if (red) {set_red();}
+  else {set_blue();}
+  toggleFlip();
+  isRed = temp;
+}
+
 void set_red() {isRed = true;}
 void set_blue() {isRed = false;}
+
+void VEX_SAWP() {
+  // starting position: right next to toggle closest to alliance station
+  // ideal partner auto: toggle and preload on alliance goal
+  //
+  // toggle
+  // NOTE: any code to free the toggle from its "cage" should be placed here
+  toggleFlip();
+  // preload
+  lift.move_absolute(200, 127);
+  chassis.pid_drive_set(12_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-63.4349488229_deg, 70);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(26.83281573_in, 70);
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  clawOpener.set_value(1);
+  while (lift.get_position() > 5) {pros::delay(1);}
+  pros::delay(20);
+  chassis.pid_drive_set(-26.83281573_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, 70);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(24_in, 70);
+}
