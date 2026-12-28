@@ -401,6 +401,7 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
+
 /* 
 recf autos need rewrite after rebuild
 void RECF_Right() {
@@ -408,7 +409,7 @@ void RECF_Right() {
   // Preload
   lift.move_absolute(250, 96);
   chassis.pid_drive_set(27_in, 70);
-  // clawFlexWheels.move(10);
+  // claw.move(10);
   chassis.pid_wait();
   chassis.pid_drive_set(-3_in, 50);
   chassis.pid_wait();
@@ -426,13 +427,13 @@ void RECF_Right() {
   chassis.pid_wait();
   chassis.pid_turn_set(-90_deg, 70);
   chassis.pid_wait();
-  clawFlexWheels.move(127);
+  claw.move(127);
   lift.move_absolute(0, 127);
   chassis.pid_drive_set(7.5_in, 70);
   chassis.pid_wait();
   pros::delay(50);
   lift.move_absolute(300, 64);
-  clawFlexWheels.move(96);
+  claw.move(96);
   chassis.pid_drive_set(-14.25_in, 55);
   chassis.pid_wait();
   chassis.pid_turn_set(-0_deg, 70);
@@ -456,7 +457,7 @@ void RECF_Right_Quick() {
   // Preload
   lift.move_absolute(250, 96);
   chassis.pid_drive_set(27_in, 90);
-  // clawFlexWheels.move(10);
+  // claw.move(10);
   chassis.pid_wait();
   lift.move_absolute(0, -127);
   pros::delay(300);
@@ -472,13 +473,13 @@ void RECF_Right_Quick() {
   chassis.pid_wait_quick_chain();
   chassis.pid_turn_set(-90_deg, 127);
   chassis.pid_wait();
-  clawFlexWheels.move(127);
+  claw.move(127);
   lift.move_absolute(0, 127);
   chassis.pid_drive_set(7.5_in, 70);
   chassis.pid_wait();
   pros::delay(50);
   lift.move_absolute(300, 64);
-  clawFlexWheels.move(96);
+  claw.move(96);
   chassis.pid_drive_set(-7_in, 127);
   chassis.pid_wait_quick_chain();
   chassis.pid_turn_set(-0_deg, 127);
@@ -505,7 +506,7 @@ void RECF_Left() {
   // Preload
   lift.move_absolute(250, 96);
   chassis.pid_drive_set(27_in, 70);
-  // clawFlexWheels.move(10);
+  // claw.move(10);
   chassis.pid_wait();
   chassis.pid_drive_set(-3_in, 50);
   chassis.pid_wait();
@@ -523,12 +524,12 @@ void RECF_Left() {
   chassis.pid_wait();
   chassis.pid_turn_set(90_deg, 70);
   chassis.pid_wait();
-  clawFlexWheels.move(127);
+  claw.move(127);
   lift.move_absolute(0, 127);
   chassis.pid_drive_set(5_in, 70);
   chassis.pid_wait();
   pros::delay(50);
-  // clawFlexWheels.move(96);
+  // claw.move(96);
   chassis.pid_drive_set(-11.75_in, 55);
   chassis.pid_wait_until(0.5_in);
   lift.move_absolute(300, 64);
@@ -552,7 +553,7 @@ void RECF_Left() {
 void RECF_Skills() {
   double startTime = pros::micros();
   // Preload
-  clawFlexWheels.move(10);
+  claw.move(10);
   lift.move_absolute(250, 127);
   pros::delay(200);
   chassis.pid_drive_set(26_in, 50);
@@ -573,7 +574,7 @@ void RECF_Skills() {
   chassis.pid_wait();
   chassis.pid_turn_set(-105_deg, 70);
   chassis.pid_wait();
-}
+}*/
 void driveFor(double distance, int speed) {
   chassis.pid_drive_set(distance, speed);
   chassis.pid_wait_quick_chain();
@@ -582,7 +583,9 @@ void turnTo(double angle, int speed) {
   chassis.pid_turn_set(angle, speed);
   chassis.pid_wait_quick_chain();
 }
-*/
+void openClaw() {clawOpener.set_value(0);}
+void closeClaw() {clawOpener.set_value(1);}
+
 void VEX_Left() {
   /*
   * Autonomous Program for VEX that starts in the left quadrant (relative to wherever the driver is standing)
@@ -612,7 +615,7 @@ void VEX_Left() {
   pros::delay(100);
   driveFor(-10, 127);
   closeClaw();
-  clawFlexWheels.move(127);
+  claw.move(127);
   turnTo(125, 70);
   driveFor(20, 80);
   chassis.pid_swing_set(ez::LEFT_SWING, 180, 70);
@@ -632,7 +635,7 @@ void VEX_Left() {
   chassis.pid_drive_set(5_in, 100);
   chassis.pid_wait_until(3);
   closeClaw();
-  clawFlexWheels.move(127);
+  claw.move(127);
 }
 void VEX_Right() {
   /*
@@ -660,7 +663,7 @@ void VEX_Right() {
   pros::delay(700);
   openClaw();
   pros::delay(300);
-  clawFlexWheels.move(127);
+  claw.move(127);
   /*turnTo(240, 70);
   driveFor(18, 80);
   chassis.pid_swing_set(ez::RIGHT_SWING, 180, 70);
@@ -703,7 +706,7 @@ void VEX_Right() {
   chassis.pid_wait();
   chassis.pid_turn_set(-90_deg, 100);
   clawOpener.move(127);
-  clawFlexWheels.move(127);
+  claw.move(127);
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(12_in, 100);
   chassis.pid_wait();
@@ -714,7 +717,7 @@ void VEX_Right() {
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(12_in, 100);
   chassis.pid_wait();
-  clawFlexWheels.brake();
+  claw.brake();
   lift.move_absolute(0, -127);
   pros::delay(50);
   clawOpener.move(-127);
@@ -730,7 +733,7 @@ void VEX_Right() {
   chassis.pid_wait();
   chassis.pid_turn_set(-90_deg, 100);
   clawOpener.move(127);
-  clawFlexWheels.move(127);
+  claw.move(127);
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(12_in, 100);
   chassis.pid_wait();
@@ -741,7 +744,7 @@ void VEX_Right() {
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(12_in, 100);
   chassis.pid_wait();
-  clawFlexWheels.brake();
+  claw.brake();
   lift.move_absolute(0, -127);
   pros::delay(50);
   clawOpener.move(-127);
