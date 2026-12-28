@@ -583,8 +583,8 @@ void turnTo(double angle, int speed) {
   chassis.pid_turn_set(angle, speed);
   chassis.pid_wait_quick_chain();
 }
-void openClaw() {clawOpener.set_value(0);}
-void closeClaw() {clawOpener.set_value(1);}
+void openClaw() {clawOpener.set_value(1);}
+void closeClaw() {clawOpener.set_value(0);}
 
 void VEX_Left() {
   /*
@@ -768,35 +768,6 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
   return 2;
 }
 
-// needs to be updated for new lift
-double heightToAngle(double height) {
-  // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
-  // where theta1 is the topmost angle the first bar makes with the connector
-  // and theta2 is the topmost angle the second bar makes with the connector
-  // such that theta = theta1 = theta2 - angleOffset
-  // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta) + lenBarTwo*cos(theta + angleOffset)
-  // using sum of 2 cosines laws
-  // lenBarOne*cos(theta) + lenBarTwo*cos(theta+angleOffset) = sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset))*cos(theta + atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))))
-  // solving for theta gives us:
-  // theta = acos((height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset)/(sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset)))) 
-  //          - atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))
-  // using this we can then convert theta1 into motor units using the gear ratio
-  // for our robot:
-  //     heightFloor2FirstBar = 13.5 in
-  //     lenBarOne = 10 in
-  //     distBarOne2BarTwo = 7 in
-  //     lenBarTwo = 13 in
-  //     heightOffset = ???
-  // angleOffset is 3 teeth on 84 tooth gears, so 1/28 of a full rotation
-  // in radians this is pi/14 radians
-  // therefore
-  //    angleOffset = pi/14
-  // with a gear ratio of 7:1, this means theta must be multiplied by 7 to get the angle the small gear must move
-  // then multiply by the motor's ticks/revolution (900) to get the encoder units
-  // this can be simplified into the formula seen in the return statement, directly relating height to motorMovement
-  return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
-}
-
 void toggleFlip() {
   toggle.move(127);
   while (currToggleColor(toggleColor.get_rgb()) == (int) isRed) {
@@ -863,3 +834,27 @@ void VEX_SAWP() {
   clawOpener.set_value(1);
   pros::delay(20);
 }
+
+void VEX_Skills() {
+  chassis.drive_imu_reset(45);
+  // preload
+  chassis.pid_drive_set(33.941125497_in, 100);
+  lift.move_absolute(200, 127);
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  while (lift.get_position() > 20) {pros::delay(1);}
+  clawOpener.set_value(1);
+  pros::delay(10);
+  // alliance goal
+    // wall
+  chassis.pid_drive_set(-16.9705627485_in, 100);
+  chassis.pid_wait();
+  clawOpener.set_value(0);
+  chassis.pid_turn_set(-135_deg, 100);
+  chassis.pid_wait_quick_chain();
+  claw.move(127);
+  chassis.pid_drive_set(16.9705627485_in, 100);
+  chassis.pid_wait();
+}
+
+int liftMacro(std::string goal, int cups = 0, bool isApproaching = 0) {return 0;}

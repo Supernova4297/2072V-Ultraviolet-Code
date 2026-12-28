@@ -1,5 +1,6 @@
 // main.cpp
 #include "main.h"
+#include <string>
 #include "EZ-Template/util.hpp"
 #include "autons.hpp"
 #include "pros/misc.h"
@@ -15,10 +16,10 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-19, -20},  // Left Chassis Ports (negative port will reverse it!)
-    {11, 12},  // Right Chassis Ports (negative port will reverse it!)
+    {9, 10, -20},  // Left Chassis Ports (negative port will reverse it!)
+    {2, 1, -11},  // Right Chassis Ports (negative port will reverse it!)
 
-    14,      // IMU Port
+    16,      // IMU Port
     3.25,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450.0);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -276,21 +277,28 @@ void ez_template_extras() {
 void opcontrol() {
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
-
+  std::string display = "None";
+  bool clawToggle = false;
   while (true) {
     // Gives you some extras to make EZ-Template ezier
     ez_template_extras();
     
-    std::string display = "None";
     if (display != color.get_auton()->name) {
       display = color.get_auton()->name;
       master.clear_line(2);
+      pros::delay(100);
     }
+    // int colorRead = currToggleColor(toggleColor.get_rgb());
+    // std::string newDisplay;
+    // if (colorRead == 0) {newDisplay = "Blue";}
+    // else if (colorRead == 1) {newDisplay = "Red";}
+    // else {newDisplay = "Yellow";}
+    // if (newDisplay == display) {display = newDisplay; master.clear_line(2); pros::delay(100);}
     if (!pros::competition::is_connected()) {
       master.print(2, 0, "%s", display);
     }
-    // chassis.opcontrol_tank();  // Tank control
-    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    chassis.opcontrol_tank();  // Tank control
+    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
@@ -298,26 +306,33 @@ void opcontrol() {
     // . . .
     // Put more user control code here!
     // . . .
+
     if ((master.get_digital(pros::E_CONTROLLER_DIGITAL_R2))) {
-      lift.move(127);
+      lift.move(64);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      lift.move(-127);
+      lift.move(-64);
     } else {
       lift.brake();
     }
 
+
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      claw.move(90);
-      clawOpener.set_value(1);
+      claw.move(-90);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      clawOpener.set_value(0);
       claw.brake();
     } else {
       claw.brake();
     }
 
+    if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+      clawToggle = !clawToggle;
+      master.rumble("..");
+    }
+
+    clawOpener.set_value(clawToggle);
+
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle.move(127);
+      toggle.move(-127);
     }
     else {
       toggle.brake();
