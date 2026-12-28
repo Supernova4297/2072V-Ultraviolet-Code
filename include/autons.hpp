@@ -18,14 +18,13 @@ void odom_boomerang_example();
 void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
-void RECF_Right();
-void RECF_Right_Quick();
-void RECF_Left();
-void RECF_Skills();
+// void RECF_Right();
+// void RECF_Right_Quick();
+// void RECF_Left();
+// void RECF_Skills();
 void VEX_Right();
 void VEX_Left();
 void VEX_SAWP();
-void testClaw();
 // color selecting functions
 void set_red();
 void set_blue();

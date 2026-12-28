@@ -401,7 +401,8 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
-
+/* 
+recf autos need rewrite after rebuild
 void RECF_Right() {
   lift.set_zero_position_all(-20);
   // Preload
@@ -581,20 +582,7 @@ void turnTo(double angle, int speed) {
   chassis.pid_turn_set(angle, speed);
   chassis.pid_wait_quick_chain();
 }
-void openClaw() {
-  clawOpener.move_absolute(100, 127);
-  pros::delay(100);
-}
-void closeClaw() {
-  clawOpener.move_absolute(-150, -127);
-  pros::delay(100);
-}
-void testClaw(){
-  openClaw();
-  pros::delay(1000);
-  closeClaw();
-  pros::delay(1000);
-}
+*/
 void VEX_Left() {
   /*
   * Autonomous Program for VEX that starts in the left quadrant (relative to wherever the driver is standing)

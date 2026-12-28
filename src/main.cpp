@@ -33,13 +33,12 @@ ez::Drive chassis(
 rd::Selector selector("Autonomous", {
   {"tuning", drive_example},
   {"turning", turn_example}, // comment out for matches
-  {"Recf Right", RECF_Right},
-  {"Recf Right Quick", RECF_Right_Quick},
-  {"Recf Left", RECF_Left},
-  {"Recf Skills", RECF_Skills},
+  // {"Recf Right", RECF_Right},
+  // {"Recf Right Quick", RECF_Right_Quick},
+  // {"Recf Left", RECF_Left},
+  // {"Recf Skills", RECF_Skills},
   {"VEX Left", VEX_Left},
-  {"VEX Right", VEX_Right},
-  {"Test Claw", testClaw}
+  {"VEX Right", VEX_Right}
 });
 
 rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
