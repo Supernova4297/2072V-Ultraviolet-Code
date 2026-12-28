@@ -282,6 +282,10 @@ void opcontrol() {
     ez_template_extras();
     
     std::string display = "None";
+    if (display != color.get_auton()->name) {
+      display = color.get_auton()->name;
+      master.clear_line(2);
+    }
     if (!pros::competition::is_connected()) {
       master.print(2, 0, "%s", display);
     }

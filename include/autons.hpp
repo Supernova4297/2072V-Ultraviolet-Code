@@ -1,6 +1,7 @@
 #pragma once
 
-#include "autons.hpp"
+#include "autons.hpp" // IWYU pragma: keep
+#include "main.h" // IWYU pragma: keep
 void default_constants();
 
 void drive_example();
@@ -28,3 +29,5 @@ void VEX_SAWP();
 // color selecting functions
 void set_red();
 void set_blue();
+// testing funcs
+int currToggleColor(pros::c::optical_rgb_s_t input);

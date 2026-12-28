@@ -832,12 +832,34 @@ void VEX_SAWP() {
   chassis.pid_drive_set(26.83281573_in, 70);
   chassis.pid_wait();
   lift.move_absolute(0, 127);
+  while (lift.get_position() > 20) {pros::delay(1);}
   clawOpener.set_value(1);
-  while (lift.get_position() > 5) {pros::delay(1);}
   pros::delay(20);
   chassis.pid_drive_set(-26.83281573_in, 70);
   chassis.pid_wait();
+  // neutral goal 1
   chassis.pid_turn_set(90_deg, 70);
   chassis.pid_wait_quick_chain();
   chassis.pid_drive_set(24_in, 70);
+  chassis.pid_wait();
+  chassis.pid_turn_set(180_deg, 70);
+  clawOpener.set_value(0);
+  claw.move(127);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 50);
+  chassis.pid_wait();
+  lift.move_absolute(700, 127);
+  chassis.pid_drive_set(-12_in, 70);
+  while (lift.get_position() < 75) {pros::delay(1);}
+  claw.brake();
+  chassis.pid_wait();
+  chassis.pid_turn_set(0_deg, 70);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 70);
+  lift.move_absolute(100, 32);
+  chassis.pid_wait_quick();
+  lift.move_absolute(100, 127);
+  while (lift.get_position() > 135) {pros::delay(1);}
+  clawOpener.set_value(1);
+  pros::delay(20);
 }
