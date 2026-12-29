@@ -795,7 +795,69 @@ void VEX_SAWP() {
   // NOTE: any code to free the toggle from its "cage" should be placed here
   toggleFlip();
   // preload
+  chassis.pid_swing_set(EZ::LEFT_SWING, 90_deg, 127, 30);
   lift.move_absolute(200, 127);
+  chassis.pid_wait();
+  lift.move_absolute(0, -127);
+  openClaw();
+  // wall cup 1
+  chassis.pid_drive_set(-12_in, 90);
+  chassis.pid_wait();
+  chassis.pid_swing_set(EZ::LEFT_SWING, 180_deg, 127, 30);
+  openClaw();
+  chassis.pid_wait();
+  closeClaw();
+  // score neutral goal 1
+  chassis.pid_turn_set(280_deg, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(48_in, 127);
+  lift.move_absolute(200, 127);
+  chasis.pid_wait();
+  lift.move_absolute(0, -127);
+  openClaw();
+  // wall cup 2
+  chassis.pid_drive_set(-12_in, 90);
+  chasis.pid_wait();
+  chassis.pid_swing_set(EZ::RIGHT_SWING, 180_deg, 127, 30);
+  chasis.pid_wait();
+  closeClaw();
+  // score alliance goal
+  chassis.pid_turn_set(80_deg, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(48_in, 127);
+  lift.move_absolute(200, 127);
+  chasis.pid_wait();
+  lift.move_absolute(0, -127);
+  openClaw();
+  // line cup
+  chasis.pid_drive_set(-12_in, 90);
+  chasis.pid_wait();
+  chassis.pid_turn_set(45_deg, 127);
+  chasis.pid_wait();
+  chassis.pid_drive_set(12_in, 127);
+  chasis.pid_wait();
+  closeClaw();
+  chassis.pid_swing_set(EZ::RIGHT_SWING, 0_deg, 127, 30);
+  lift.move_absolute(200, 127);
+  chasis.pid_wait();
+  lift.move_absolute(0, -127);
+  openClaw();
+  chassis.pid_drive_set(-12_in, 90);
+  chasis.pid_wait();
+  chasis.pid_turn_set(270_deg, 127);
+  chasis.pid_wait();
+  chassis.pid_drive_set(24_in, 127);
+  chasis.pid_wait_until(12_in);
+  closeClaw();
+  lift.move_absolute(300, 127);
+  lift.move_absolute(0, -127);
+
+
+
+
+
+  // ANDREWS CODE BELOW
+  /* lift.move_absolute(200, 127);
   chassis.pid_drive_set(12_in, 70);
   chassis.pid_wait();
   chassis.pid_turn_set(-63.4349488229_deg, 70);
@@ -832,7 +894,7 @@ void VEX_SAWP() {
   lift.move_absolute(100, 127);
   while (lift.get_position() > 135) {pros::delay(1);}
   clawOpener.set_value(1);
-  pros::delay(20);
+  pros::delay(20);*/
 }
 
 void VEX_Skills() {
