@@ -324,11 +324,6 @@ void opcontrol() {
       claw.brake();
     }
 
-    if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
-      clawToggle = !clawToggle;
-      master.rumble("..");
-    }
-
     clawOpener.set_value(clawToggle);
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
