@@ -39,7 +39,8 @@ rd::Selector selector("Autonomous", {
   // {"Recf Left", RECF_Left},
   // {"Recf Skills", RECF_Skills},
   {"VEX Left", VEX_Left},
-  {"VEX Right", VEX_Right}
+  {"VEX Right", VEX_Right},
+  {"VEX SAWP", VEX_SAWP}
 });
 
 rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
