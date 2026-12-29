@@ -762,18 +762,20 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
   double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
   double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
   double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
-  double minVal = min({redDist, blueDist, yellowDist});
+  double minVal = min({redDist, blueDist, yellowDist, 50.0 });
   if (minVal == blueDist) {return 0;}
   if (minVal == redDist) {return 1;}
   return 2;
 }
 
 void toggleFlip() {
+  toggleColor.set_led_pwm(100);
   toggle.move(127);
   while (currToggleColor(toggleColor.get_rgb()) == (int) isRed) {
     pros::delay(1);
   }
   toggle.brake();
+  toggleColor.set_led_pwm(0);
 }
 
 void toggleFlip(bool red) {
@@ -898,25 +900,54 @@ void VEX_SAWP() {
 }
 
 void VEX_Skills() {
-  chassis.drive_imu_reset(45);
+  // toggle
+  toggleFlip();
   // preload
-  chassis.pid_drive_set(33.941125497_in, 100);
+  chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
   lift.move_absolute(200, 127);
   chassis.pid_wait();
   lift.move_absolute(0, 127);
   while (lift.get_position() > 20) {pros::delay(1);}
-  clawOpener.set_value(1);
+  openClaw();
   pros::delay(10);
   // alliance goal
     // wall
-  chassis.pid_drive_set(-16.9705627485_in, 100);
+  chassis.pid_drive_set(-12_in, 90);
   chassis.pid_wait();
-  clawOpener.set_value(0);
-  chassis.pid_turn_set(-135_deg, 100);
+  closeClaw();
+  chassis.pid_turn_set(-153.434948823_deg, 100);
   chassis.pid_wait_quick_chain();
   claw.move(127);
-  chassis.pid_drive_set(16.9705627485_in, 100);
+  chassis.pid_drive_set(26.83281573_in, 100);
   chassis.pid_wait();
+  lift.move_absolute(200, 127);
+  chassis.pid_drive_set(-26.83281573_in, 100, true);
+  while (lift.get_position() < 20) {pros::delay(1);}
+  claw.brake();
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  while (lift.get_position() > 20) {pros::delay(1);}
+  openClaw();
+  pros::delay(10);
+    // neutral line north
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_wait();
+  openClaw();
+  chassis.pid_turn_set(-63.4349488229_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(26.83281573_in, 100);
+  claw.move(127);
+  lift.move_absolute(400, 127);
+  chassis.pid_wait();
+  chassis.pid_turn_set(180_deg, 100, true);
+  while (lift.get_position() < 20) {pros::delay(1);}
+  claw.brake();
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(24_in, 100);
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  while (lift.get_position() > 200) {pros::delay(1);}
+  openClaw();
 }
 
 int liftMacro(std::string goal, int cups = 0, bool isApproaching = 0) {return 0;}

@@ -16,8 +16,8 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {9, 10, -20},  // Left Chassis Ports (negative port will reverse it!)
-    {2, 1, -11},  // Right Chassis Ports (negative port will reverse it!)
+    {-9, -10, -20},  // Left Chassis Ports (negative port will reverse it!)
+    {2, 1, 11},  // Right Chassis Ports (negative port will reverse it!)
 
     16,      // IMU Port
     3.25,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -69,7 +69,7 @@ void initialize() {
   chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
   chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
   // TODO Tune this later when the drivetrain is complete.
-  chassis.opcontrol_curve_default_set(0.0, -0.75);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
+  chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
 
   // Set the drive to your own constants from autons.cpp!
   default_constants();
@@ -97,8 +97,7 @@ void initialize() {
   });*/
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  claw.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
@@ -275,6 +274,7 @@ void ez_template_extras() {
  */
 
 void opcontrol() {
+  toggleColor.set_led_pwm(100);
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
   std::string display = "None";
@@ -282,23 +282,18 @@ void opcontrol() {
   while (true) {
     // Gives you some extras to make EZ-Template ezier
     ez_template_extras();
-    
+    /*
     if (display != color.get_auton()->name) {
       display = color.get_auton()->name;
       master.clear_line(2);
       pros::delay(100);
     }
-    // int colorRead = currToggleColor(toggleColor.get_rgb());
-    // std::string newDisplay;
-    // if (colorRead == 0) {newDisplay = "Blue";}
-    // else if (colorRead == 1) {newDisplay = "Red";}
-    // else {newDisplay = "Yellow";}
-    // if (newDisplay == display) {display = newDisplay; master.clear_line(2); pros::delay(100);}
+    */
     if (!pros::competition::is_connected()) {
       master.print(2, 0, "%s", display);
     }
-    chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    // chassis.opcontrol_tank();  // Tank control
+    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
@@ -308,7 +303,7 @@ void opcontrol() {
     // . . .
 
     if ((master.get_digital(pros::E_CONTROLLER_DIGITAL_R2))) {
-      lift.move(64);
+      lift.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       lift.move(-64);
     } else {
@@ -318,13 +313,13 @@ void opcontrol() {
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       claw.move(-90);
+      clawOpener.set_value(0);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
       claw.brake();
+      clawOpener.set_value(1);
     } else {
       claw.brake();
     }
-
-    clawOpener.set_value(clawToggle);
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle.move(-127);
@@ -332,7 +327,13 @@ void opcontrol() {
     else {
       toggle.brake();
     }
-
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      int colorSeen = currToggleColor(toggleColor.get_rgb());
+      if (colorSeen == 0) {display = "Blue  ";}
+      else if (colorSeen == 1) {display = "Red   ";}
+      else {display = "Yellow";}
+      master.clear_line(2);
+    }
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
