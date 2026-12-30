@@ -105,6 +105,7 @@ void initialize() {
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
   chassis.drive_sensor_reset();
   chassis.slew_drive_set(true);
+  toggleColor.set_integration_time(20);
   //ez::as::initialize();
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
   ez::as::page_blank_remove_all();
@@ -291,8 +292,9 @@ void opcontrol() {
       pros::delay(100);
     }
     */
+    // Printed every loop so it stays on top of EZ-Template's joystick curve text, which uses the same line
     if (!pros::competition::is_connected()) {
-      master.print(2, 0, "%s", display);
+      master.print(2, 0, "%-16s", display);  // padding clears old characters
     }
     // chassis.opcontrol_tank();  // Tank control
     chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
@@ -330,11 +332,14 @@ void opcontrol() {
       toggle.brake();
     }
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      int colorSeen = currToggleColor(toggleColor.get_rgb());
-      if (colorSeen == 0) {display = "Blue  ";}
-      else if (colorSeen == 1) {display = "Red   ";}
-      else {display = "Yellow";}
-      master.clear_line(2);
+      // Uses the same hue checks as toggleFlipRed / toggleFlipBlue
+      std::string colorSeen = "Other";
+      if (isRedFunc()) {colorSeen = "Red";}
+      else if (isYellowFunc()) {colorSeen = "Yellow";}
+      else if (isBlueFunc()) {colorSeen = "Blue";}
+      char hueText[16];
+      snprintf(hueText, sizeof(hueText), " H:%.0f", toggleColor.get_hue());  // "inf" means a sensor error
+      display = colorSeen + hueText;
     }
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
