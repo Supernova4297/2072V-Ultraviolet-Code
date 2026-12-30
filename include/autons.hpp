@@ -30,4 +30,7 @@ void VEX_SAWP();
 void set_red();
 void set_blue();
 // testing funcs
+bool isRedFunc();
+bool isYellowFunc();
+bool isBlueFunc();
 int currToggleColor(pros::c::optical_rgb_s_t input);

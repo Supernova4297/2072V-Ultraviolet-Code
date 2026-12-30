@@ -29,10 +29,13 @@ bool isRed = true;
 bool isBlue = false;
 
 bool isRedFunc() {
-  if (toggleColor.get_hue() > 300 || toggleColor.get_hue()  < 20) {
-    return true;
-  } 
-  return false;
+  double hue = toggleColor.get_hue();
+  return hue >= 330 && hue <= 360;  // measured red: 346-353. The upper limit also rejects sensor errors (inf)
+}
+
+bool isYellowFunc() {
+  double hue = toggleColor.get_hue();
+  return hue >= 25 && hue <= 50;  // measured yellow: 33-37
 }
 
 bool isBlueFunc() {
@@ -784,21 +787,25 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
 }
 
 void toggleFlipRed() {
-  while (!isRedFunc()) {
-    toggle.move(-127);
+  int start = pros::millis();
+  toggle.move(-127);
+  while (!isRedFunc() && pros::millis() - start < 2000) {
     pros::delay(20);
   }
-  
+  pros::delay(150);   // finish the flip, tune this
   toggle.brake();
 }
 
 void toggleFlipBlue() {
-  while (!isBlueFunc()) {
-    toggle.move(-127);
-    pros::delay(10);
+  int start = pros::millis();
+  toggle.move(-127);
+  while (!isBlueFunc() && pros::millis() - start < 2000) {
+    pros::delay(20);
   }
+  pros::delay(150);   // finish the flip, tune this
   toggle.brake();
 }
+
 
 // void toggleFlip(bool red) {
 //   bool temp = isRed;
