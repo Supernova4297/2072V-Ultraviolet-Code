@@ -26,6 +26,21 @@ const int SWING_SPEED = 110;
 ///
 
 bool isRed = true;
+bool isBlue = false;
+
+bool isRedFunc() {
+  if (toggleColor.get_hue() > 300 || toggleColor.get_hue()  < 20) {
+    return true;
+  } 
+  return false;
+}
+
+bool isBlueFunc() {
+  if (toggleColor.get_hue() > 200 && toggleColor.get_hue() < 285) {
+    return true;
+  }
+  return false;
+}
 
 // helper func initialization
 int currToggleColor(pros::c::optical_rgb_s_t rgb);
@@ -583,8 +598,8 @@ void turnTo(double angle, int speed) {
   chassis.pid_turn_set(angle, speed);
   chassis.pid_wait_quick_chain();
 }
-void openClaw() {clawOpener.set_value(1);}
-void closeClaw() {clawOpener.set_value(0);}
+void openClaw() {clawOpener.set_value(0);}
+void closeClaw() {clawOpener.set_value(1);}
 
 void VEX_Left() {
   /*
@@ -762,29 +777,36 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
   double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
   double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
   double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
-  double minVal = min({redDist, blueDist, yellowDist, 50.0 });
+  double minVal = min({redDist, blueDist, yellowDist, 150.0 });
   if (minVal == blueDist) {return 0;}
   if (minVal == redDist) {return 1;}
   return 2;
 }
 
-void toggleFlip() {
-  toggleColor.set_led_pwm(100);
-  toggle.move(127);
-  while (currToggleColor(toggleColor.get_rgb()) == (int) isRed) {
-    pros::delay(1);
+void toggleFlipRed() {
+  while (!isRedFunc()) {
+    toggle.move(-127);
+    pros::delay(20);
   }
+  
   toggle.brake();
-  toggleColor.set_led_pwm(0);
 }
 
-void toggleFlip(bool red) {
-  bool temp = isRed;
-  if (red) {set_red();}
-  else {set_blue();}
-  toggleFlip();
-  isRed = temp;
+void toggleFlipBlue() {
+  while (!isBlueFunc()) {
+    toggle.move(-127);
+    pros::delay(10);
+  }
+  toggle.brake();
 }
+
+// void toggleFlip(bool red) {
+//   bool temp = isRed;
+//   if (red) {set_red();}
+//   else {set_blue();}
+//   toggleFlip();
+//   isRed = temp;
+// }
 
 void set_red() {isRed = true;}
 void set_blue() {isRed = false;}
@@ -795,7 +817,14 @@ void VEX_SAWP() {
   //
   // toggle
   // NOTE: any code to free the toggle from its "cage" should be placed here
-  toggleFlip();
+  chassis.pid_drive_set(2_in, 127);
+  chassis.pid_wait();
+  toggle.move(-127);
+  pros::delay(500);
+  toggle.brake();
+  chassis.pid_drive_set(-2_in, 127);
+  chassis.pid_wait();
+  toggleFlipRed();
   // preload
   chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 30);
   lift.move_absolute(200, 127);
@@ -901,7 +930,7 @@ void VEX_SAWP() {
 
 void VEX_Skills() {
   // toggle
-  toggleFlip();
+  toggleFlipRed();
   // preload
   chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
   lift.move_absolute(200, 127);

@@ -24,4 +24,4 @@ inline pros::Motor toggle(18);
 inline pros::Rotation liftSensor(17);
 inline pros::Optical  toggleColor(7);
 // pistons
-inline pros::adi::DigitalOut clawOpener({14, 'A'});
+inline pros::adi::DigitalOut clawOpener({14, 'A'}, true);
