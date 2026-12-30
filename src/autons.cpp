@@ -601,8 +601,8 @@ void turnTo(double angle, int speed) {
   chassis.pid_turn_set(angle, speed);
   chassis.pid_wait_quick_chain();
 }
-void openClaw() {clawOpener.set_value(0);}
-void closeClaw() {clawOpener.set_value(1);}
+void openClaw() {clawOpener.set_value(1);}
+void closeClaw() {clawOpener.set_value(0); claw.move(-127);}
 
 void VEX_Left() {
   /*
@@ -790,7 +790,8 @@ void toggleFlipRed() {
   int start = pros::millis();
   toggle.move(-127);
   while (!isRedFunc() && pros::millis() - start < 2000) {
-    pros::delay(20);
+    std::printf("toggle hue: %f\n", toggleColor.get_hue());
+    pros::delay(50);
   }
   pros::delay(150);   // finish the flip, tune this
   toggle.brake();
@@ -824,32 +825,43 @@ void VEX_SAWP() {
   //
   // toggle
   // NOTE: any code to free the toggle from its "cage" should be placed here
-  chassis.pid_drive_set(2_in, 127);
+  claw.move(-127);
+  chassis.pid_drive_set(2.25_in, 127);
   chassis.pid_wait();
   toggle.move(-127);
   pros::delay(500);
   toggle.brake();
-  chassis.pid_drive_set(-2_in, 127);
+  chassis.pid_drive_set(-2.375_in, 127);
   chassis.pid_wait();
-  toggleFlipRed();
+  pros::delay(250);
+  //toggleFlipRed();
+  toggle.move(-127);
+  pros::delay(1250);
+  toggle.brake();
   // preload
-  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 30);
+  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 100, 13);
   lift.move_absolute(200, 127);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(8_in, 90);
   chassis.pid_wait();
+  pros::delay(500);
   lift.move_absolute(0, -127);
+  pros::delay(100);
   openClaw();
-  // wall cup 1
+  pros::delay(500);
+  // mid cup 1
   chassis.pid_drive_set(-12_in, 90);
   chassis.pid_wait();
-  chassis.pid_swing_set(ez::LEFT_SWING, 180_deg, 127, 30);
-  openClaw();
+  chassis.pid_turn_set(45_deg, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(12_in, 127);
   chassis.pid_wait();
   closeClaw();
   // score neutral goal 1
   chassis.pid_turn_set(280_deg, 127);
   chassis.pid_wait();
   chassis.pid_drive_set(48_in, 127);
-  lift.move_absolute(200, 127);
+  lift.move_absolute(400, 127);
   chassis.pid_wait();
   lift.move_absolute(0, -127);
   openClaw();
