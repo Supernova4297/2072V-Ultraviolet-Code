@@ -903,7 +903,7 @@ void VEX_Skills() {
   // toggle
   toggleFlip();
   // preload
-  chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
+  chassis.pid_swing_set(ez::RIGHT_SWING, -90, 90);
   lift.move_absolute(200, 127);
   chassis.pid_wait();
   lift.move_absolute(0, 127);
@@ -915,13 +915,13 @@ void VEX_Skills() {
   chassis.pid_drive_set(-12_in, 90);
   chassis.pid_wait();
   closeClaw();
-  chassis.pid_turn_set(-153.434948823_deg, 100);
+  chassis.pid_turn_set(-153.434948823_deg, 100); // -(90+atan(2))
   chassis.pid_wait_quick_chain();
   claw.move(127);
-  chassis.pid_drive_set(26.83281573_in, 100);
+  chassis.pid_drive_set(26.83281573_in, 100); // 12sqrt5
   chassis.pid_wait();
   lift.move_absolute(200, 127);
-  chassis.pid_drive_set(-26.83281573_in, 100, true);
+  chassis.pid_drive_set(-26.83281573_in, 100, true); // -12sqrt5
   while (lift.get_position() < 20) {pros::delay(1);}
   claw.brake();
   chassis.pid_wait();
@@ -933,9 +933,9 @@ void VEX_Skills() {
   chassis.pid_drive_set(-12_in, 100);
   chassis.pid_wait();
   openClaw();
-  chassis.pid_turn_set(-63.4349488229_deg, 100);
+  chassis.pid_turn_set(-63.4349488229_deg, 100); // -atan(2)
   chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(26.83281573_in, 100);
+  chassis.pid_drive_set(26.83281573_in, 100); // 12sqrt5
   claw.move(127);
   lift.move_absolute(400, 127);
   chassis.pid_wait();
@@ -948,6 +948,69 @@ void VEX_Skills() {
   lift.move_absolute(0, 127);
   while (lift.get_position() > 200) {pros::delay(1);}
   openClaw();
+  pros::delay(10);
+    // neutral line south
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(-116.565051177_deg, 100); // -(90+atan(1/2))
+  closeClaw();
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(26.83281573_in, 100); // 12sqrt5
+  claw.move(127);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, 100, true);
+  lift.move_absolute(600, 127);
+  while (lift.get_position() < 20) {pros::delay(1);}
+  claw.brake();
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(24_in, 100);
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  while (lift.get_position() > 400) {pros::delay(1);}
+  openClaw();
+  pros::delay(10);
+    // loader
+  chassis.pid_drive_set(-36_in, 100);
+  chassis.pid_wait();
+  closeClaw();
+  chassis.pid_turn_set(180_deg, 100);
+  chassis.pid_wait_quick_chain();
+  claw.move(127);
+  chassis.pid_drive_set(24_in, 100);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-24_in, 100, true);
+  chassis.pid_wait_until(1_in);
+  lift.move_absolute(800, 127);
+  while (lift.get_position() < 20) {pros::delay(1);}
+  claw.brake();
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(36_in, 100);
+  chassis.pid_wait();
+  lift.move_absolute(0, 127);
+  while (lift.get_position() > 600) {pros::delay(1);}
+  openClaw();
+  
+  // neutral goal
+    // migration
+  chassis.pid_drive_set(-24_in, 100);
+  chassis.pid_wait_quick();
+  closeClaw();
+  chassis.pid_turn_set(45_deg, 100);
+  chassis.pid_wait_quick();
+  chassis.pid_drive_set(16.9705627485_in, 100);
+  chassis.pid_wait_quick();
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(96_in, 100);
+  chassis.pid_wait();
+  chassis.pid_turn_set(180_deg, 100);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(12_in, 100);
+  chassis.pid_wait_quick_chain();
+    // loader loop
 }
 
-int liftMacro(std::string goal, int cups = 0, bool isApproaching = 0) {return 0;}
+// macro with lift positions
+int liftMacro(std::string goal, int cups = 0, bool isApproaching = false) {return 0;}

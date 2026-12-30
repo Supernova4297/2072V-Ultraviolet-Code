@@ -36,11 +36,11 @@
             "--std=gnu++20",
             "-Wno-deprecated-enum-enum-conversion",
             "-o",
-            "bin/autons.cpp.o",
-            "src\\autons.cpp"
+            "bin/main.cpp.o",
+            "src\\main.cpp"
         ],
         "directory": "C:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\2072VCode\\2072V-Ultraviolet_Code\\2072V-Ultraviolet",
-        "file": "src\\autons.cpp"
+        "file": "src\\main.cpp"
     },
     {
         "arguments": [
@@ -79,10 +79,10 @@
             "--std=gnu++20",
             "-Wno-deprecated-enum-enum-conversion",
             "-o",
-            "bin/main.cpp.o",
-            "src\\main.cpp"
+            "bin/autons.cpp.o",
+            "src\\autons.cpp"
         ],
         "directory": "C:\\Users\\Andrew\\OneDrive\\Documents\\atgPersonalStuff\\The Code File\\robotics\\2072VCode\\2072V-Ultraviolet_Code\\2072V-Ultraviolet",
-        "file": "src\\main.cpp"
+        "file": "src\\autons.cpp"
     }
 ]

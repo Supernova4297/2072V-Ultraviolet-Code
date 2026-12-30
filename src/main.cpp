@@ -97,7 +97,7 @@ void initialize() {
   });*/
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-  claw.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
