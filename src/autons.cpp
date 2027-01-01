@@ -30,7 +30,7 @@ bool isBlue = false;
 
 bool isRedFunc() {
   double hue = toggleColor.get_hue();
-  return hue >= 330 && hue <= 360;  // measured red: 346-353. The upper limit also rejects sensor errors (inf)
+  return (hue >= 330 || hue <= 10) && hue <= 360;  // measured red: 346-353. The upper limit also rejects sensor errors (inf)
 }
 
 bool isYellowFunc() {
@@ -780,7 +780,7 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
   double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
   double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
   double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
-  double minVal = min({redDist, blueDist, yellowDist, 150.0 });
+  double minVal = min({redDist, blueDist, yellowDist});
   if (minVal == blueDist) {return 0;}
   if (minVal == redDist) {return 1;}
   return 2;
