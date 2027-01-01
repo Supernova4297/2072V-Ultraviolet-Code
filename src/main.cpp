@@ -56,6 +56,7 @@ void initialize() {
   ez::ez_template_print();
   //lift.move_absolute(-200, -127);
   pros::delay(1000);  // Stop the user from doing anything while legacy ports configure
+  
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
