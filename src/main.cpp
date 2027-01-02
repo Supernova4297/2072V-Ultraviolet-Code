@@ -4,6 +4,7 @@
 #include "EZ-Template/util.hpp"
 #include "autons.hpp"
 #include "pros/misc.h"
+#include "pros/misc.hpp"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "robodash/views/selector.hpp"
@@ -329,9 +330,13 @@ void opcontrol() {
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle.move(-127);
     }
+    else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+      toggle.move(127);
+    }
     else {
       toggle.brake();
     }
+    /*
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
       // Uses the same hue checks as toggleFlipRed / toggleFlipBlue
       std::string colorSeen = "Other";
@@ -341,7 +346,16 @@ void opcontrol() {
       char hueText[16];
       snprintf(hueText, sizeof(hueText), " H:%.0f", toggleColor.get_hue());  // "inf" means a sensor error
       display = colorSeen + hueText;
+    }*/
+    if (!pros::competition::is_connected() || pros::competition::is_disabled()) {
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+        std::string prevColor = color.get_auton()->name;
+        if (prevColor == "blue") {color.prev_auton();}
+        else {color.next_auton();}
+        display = "Auton Color: " + color.get_auton()->name; 
+      }
     }
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
