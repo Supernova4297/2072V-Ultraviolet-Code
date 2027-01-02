@@ -788,23 +788,23 @@ int currToggleColor(pros::c::optical_rgb_s_t input) {
 
 void toggleFlipRed() {
   int start = pros::millis();
-  toggle.move(-127);
+  toggle.move(127);
   while (!isRedFunc() && pros::millis() - start < 2000) {
     std::printf("toggle hue: %f\n", toggleColor.get_hue());
-    pros::delay(50);
+    pros::delay(25);
   }
-  pros::delay(150);   // finish the flip, tune this
-  toggle.brake();
+  //pros::delay(50);   // finish the flip, tune this
+  //toggle.brake();
 }
 
 void toggleFlipBlue() {
   int start = pros::millis();
-  toggle.move(-127);
+  toggle.move(127);
   while (!isBlueFunc() && pros::millis() - start < 2000) {
-    pros::delay(20);
+    pros::delay(25);
   }
-  pros::delay(150);   // finish the flip, tune this
-  toggle.brake();
+  //pros::delay(50);   // finish the flip, tune this
+  //toggle.brake();
 }
 
 
@@ -826,61 +826,65 @@ void VEX_SAWP() {
   // toggle
   // NOTE: any code to free the toggle from its "cage" should be placed here
   claw.move(-127);
-  chassis.pid_drive_set(2.25_in, 127);
+  chassis.pid_drive_set(5_in, 127);
   chassis.pid_wait();
   toggle.move(-127);
-  pros::delay(500);
+  pros::delay(700);
   toggle.brake();
-  chassis.pid_drive_set(-2.375_in, 127);
+  chassis.pid_drive_set(-6_in, 127);
   chassis.pid_wait();
+  lift.move_absolute(0, -127);
   pros::delay(250);
   //toggleFlipRed();
-  toggle.move(-127);
-  pros::delay(1250);
+
+  toggle.move(127);
+  pros::delay(600);
   toggle.brake();
   // preload
-  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 100, 13);
+  chassis.pid_drive_set(5_in, 70);
+  chassis.pid_wait();
+  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 100, 8);
   lift.move_absolute(200, 127);
   chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(8_in, 90);
+  toggle.brake();
+  chassis.pid_drive_set(12_in, 90);
   chassis.pid_wait();
   pros::delay(500);
   lift.move_absolute(0, -127);
   pros::delay(100);
   openClaw();
   pros::delay(500);
+  closeClaw();
   // mid cup 1
-  chassis.pid_drive_set(-12_in, 90);
+  chassis.pid_drive_set(-16_in, 90);
   chassis.pid_wait();
   chassis.pid_turn_set(45_deg, 127);
   chassis.pid_wait();
-  chassis.pid_drive_set(12_in, 127);
+  chassis.pid_drive_set(26_in, 30);
   chassis.pid_wait();
-  closeClaw();
+  //closeClaw();
+  pros::delay(500);
+  lift.move_absolute(500, 90);
+  pros::delay(500);
   // score neutral goal 1
-  chassis.pid_turn_set(280_deg, 127);
+  chassis.pid_turn_set(142_deg, 40);
   chassis.pid_wait();
-  chassis.pid_drive_set(48_in, 127);
-  lift.move_absolute(400, 127);
+  chassis.pid_drive_set(12_in, 40);
+  //lift.move_absolute(400, 127);
   chassis.pid_wait();
-  lift.move_absolute(0, -127);
+  lift.move_absolute(0, -70);
   openClaw();
+  pros::delay(500);
   // wall cup 2
-  chassis.pid_drive_set(-12_in, 90);
+  chassis.pid_drive_set(-13_in, 90);
   chassis.pid_wait();
-  chassis.pid_swing_set(ez::RIGHT_SWING, 180_deg, 127, 30);
+  chassis.pid_turn_set(115_deg, 127);
   chassis.pid_wait();
   closeClaw();
-  // score alliance goal
-  chassis.pid_turn_set(80_deg, 127);
+  chassis.pid_drive_set(36_in, 25);
   chassis.pid_wait();
-  chassis.pid_drive_set(48_in, 127);
-  lift.move_absolute(200, 127);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  openClaw();
   // line cup
-  chassis.pid_drive_set(-12_in, 90);
+  chassis.pid_drive_set(-24_in, 90);
   chassis.pid_wait();
   chassis.pid_turn_set(45_deg, 127);
   chassis.pid_wait();

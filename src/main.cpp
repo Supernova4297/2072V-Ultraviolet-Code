@@ -100,6 +100,7 @@ void initialize() {
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
   claw.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+  //toggle.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
   toggleColor.set_led_pwm(100);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
